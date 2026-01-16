@@ -120,24 +120,25 @@ export const App_component_ckEPmXZlub0 = ()=>{
         }
     });
     const signal = useSignal(0);
-    return /*#__PURE__*/ _jsxSorted(Cmp, null, {
-        prop: 'true',
-        count: _wrapProp(store, "count"),
+    return /*#__PURE__*/ _jsxSorted(Cmp, {
         nested: _fnSignal(_hf0, [
             store
         ], _hf0_str),
-        signal: signal,
         store: _fnSignal(_hf1, [
             store
         ], _hf1_str),
         value: _fnSignal(_hf2, [
             signal
         ], _hf2_str)
+    }, {
+        prop: 'true',
+        count: _wrapProp(store, "count"),
+        signal: signal
     }, null, 3, "u6_0");
 };
 
 
-Some("{\"version\":3,\"sources\":[\"/user/qwik/src/test.tsx\"],\"names\":[],\"mappings\":\";;;;;mBAgBW,GAAM,MAAM,CAAC,KAAK;;mBAEnB,GAAM,KAAK,GAAG;;mBACd,GAAO,QAAQ,EAAE,IAAI;;yCAhBD;IAC7B,MAAM,QAAQ,SAAS;QACtB,OAAO;QACP,OAAO;QACP,QAAQ;YACP,OAAO;QACR;IACD;IACA,MAAM,SAAS,UAAU;IACzB,qBACC,WAAC;QACA,MAAmB;QACnB,KAAK,YAAE;QACP,MAAM;;;QACN,QAAQ;QACR,KAAK;;;QACL,KAAK;;;;AAIR\"}")
+Some("{\"version\":3,\"sources\":[\"/user/qwik/src/test.tsx\"],\"names\":[],\"mappings\":\";;;;;mBAgBW,GAAM,MAAM,CAAC,KAAK;;mBAEnB,GAAM,KAAK,GAAG;;mBACd,GAAO,QAAQ,EAAE,IAAI;;yCAhBD;IAC7B,MAAM,QAAQ,SAAS;QACtB,OAAO;QACP,OAAO;QACP,QAAQ;YACP,OAAO;QACR;IACD;IACA,MAAM,SAAS,UAAU;IACzB,qBACC,WAAC;QAGA,MAAM;;;QAEN,KAAK;;;QACL,KAAK;;;;QALL,MAAmB;QACnB,KAAK,YAAE;QAEP,QAAQ;;AAMX\"}")
 /*
 {
   "origin": "test.tsx",

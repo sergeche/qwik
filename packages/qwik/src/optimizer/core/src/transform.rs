@@ -1802,7 +1802,7 @@ impl<'a> QwikTransform<'a> {
 											prop.clone()
 										};
 									maybe_const_props.push(prop_to_add.fold_with(self));
-								} else if let Some((getter, is_const)) =
+								} else if let Some((getter, is_const, is_fn_signal)) =
 									self.convert_to_getter(&node.value)
 								{
 									let entry: ast::PropOrSpread = ast::PropOrSpread::Prop(
@@ -1811,7 +1811,8 @@ impl<'a> QwikTransform<'a> {
 											value: Box::new(getter),
 										})),
 									);
-									if is_fn || is_const {
+									// _fnSignal always goes to var_props (reactive)
+									if (is_fn || is_const) && !is_fn_signal {
 										maybe_const_props.push(entry);
 									} else {
 										var_props.push(entry);
@@ -2153,19 +2154,29 @@ impl<'a> QwikTransform<'a> {
 		call_expr
 	}
 
-	/// Convert an expression to a QRL or a getter. Returns (expr, isConst)
+	/// Convert an expression to a QRL or a getter. Returns (expr, isConst, isWrappedSignal)
 	/// This is needed to make sure signals aren't read unless they're used by the component
-	fn convert_to_getter(&mut self, expr: &ast::Expr) -> Option<(ast::Expr, bool)> {
+	fn convert_to_getter(&mut self, expr: &ast::Expr) -> Option<(ast::Expr, bool, bool)> {
 		let (inlined_expr, is_const) = self.create_synthetic_qqsegment(expr.clone(), true);
 		if let Some(mut expr) = inlined_expr {
 			// If the expression is a _fnSignal call, hoist the arrow function
-			if let ast::Expr::Call(call_expr) = expr {
-				let hoisted_call = self.hoist_fn_signal_call(call_expr);
-				expr = ast::Expr::Call(hoisted_call);
+			if let ast::Expr::Call(call_expr) = &expr {
+				// Check if this is a _fnSignal call (has arrow function as first argument)
+				let is_fn_signal = call_expr
+					.args
+					.first()
+					.is_some_and(|arg| matches!(&*arg.expr, ast::Expr::Arrow(_)));
+				if is_fn_signal {
+					if let ast::Expr::Call(call_expr) = expr {
+						let hoisted_call = self.hoist_fn_signal_call(call_expr);
+						expr = ast::Expr::Call(hoisted_call);
+					}
+					return Some((expr, is_const, true));
+				}
 			}
-			return Some((expr, is_const));
+			return Some((expr, is_const, false));
 		} else if is_const {
-			return Some((expr.clone(), true));
+			return Some((expr.clone(), true, false));
 		}
 		None
 	}
