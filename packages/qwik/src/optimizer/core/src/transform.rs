@@ -1397,7 +1397,9 @@ impl<'a> QwikTransform<'a> {
 											value: Box::new(getter),
 										})),
 									);
-									if is_fn || is_const {
+									// Claude suggested to remove is_fn check, yet it may lead
+									// to unnecessary re-renders. Need to test it
+									if is_const {
 										maybe_const_props.push(entry);
 									} else {
 										var_props.push(entry);

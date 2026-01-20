@@ -110,7 +110,8 @@ pub fn convert_inlined_fn(
 			args,
 			..Default::default()
 		})),
-		is_const,
+		// _fnSignal creates a reactive wrapper, so it should always be treated as non-const (var_props)
+		false,
 	)
 }
 
