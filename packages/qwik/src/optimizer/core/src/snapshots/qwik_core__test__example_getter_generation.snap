@@ -1,8 +1,6 @@
 ---
 source: packages/qwik/src/optimizer/core/src/test.rs
-assertion_line: 3075
 expression: output
-snapshot_kind: text
 ---
 ==INPUT==
 
@@ -113,24 +111,25 @@ export const App_component_ckEPmXZlub0 = ()=>{
         }
     });
     const signal = useSignal(0);
-    return /*#__PURE__*/ _jsxSorted(Cmp, null, {
-        prop: 'true',
-        count: _wrapProp(store, "count"),
+    return /*#__PURE__*/ _jsxSorted(Cmp, {
         nested: _fnSignal((p0)=>p0.nested.count, [
             store
         ], "p0.nested.count"),
-        signal: signal,
         store: _fnSignal((p0)=>p0.stuff + 12, [
             store
         ], "p0.stuff+12"),
         value: _fnSignal((p0)=>p0.formData?.get('username'), [
             signal
         ], 'p0.formData?.get("username")')
+    }, {
+        prop: 'true',
+        count: _wrapProp(store, "count"),
+        signal: signal
     }, null, 3, "u6_0");
 };
 
 
-Some("{\"version\":3,\"sources\":[\"/user/qwik/src/test.tsx\"],\"names\":[],\"mappings\":\";;;;;yCAG8B;IAC7B,MAAM,QAAQ,SAAS;QACtB,OAAO;QACP,OAAO;QACP,QAAQ;YACP,OAAO;QACR;IACD;IACA,MAAM,SAAS,UAAU;IACzB,qBACC,WAAC;QACA,MAAmB;QACnB,KAAK,YAAE;QACP,MAAM,kBAAE,GAAM,MAAM,CAAC,KAAK;;;QAC1B,QAAQ;QACR,KAAK,kBAAE,GAAM,KAAK,GAAG;;;QACrB,KAAK,kBAAE,GAAO,QAAQ,EAAE,IAAI;;;;AAI/B\"}")
+Some("{\"version\":3,\"sources\":[\"/user/qwik/src/test.tsx\"],\"names\":[],\"mappings\":\";;;;;yCAG8B;IAC7B,MAAM,QAAQ,SAAS;QACtB,OAAO;QACP,OAAO;QACP,QAAQ;YACP,OAAO;QACR;IACD;IACA,MAAM,SAAS,UAAU;IACzB,qBACC,WAAC;QAGA,MAAM,kBAAE,GAAM,MAAM,CAAC,KAAK;;;QAE1B,KAAK,kBAAE,GAAM,KAAK,GAAG;;;QACrB,KAAK,kBAAE,GAAO,QAAQ,EAAE,IAAI;;;;QAL5B,MAAmB;QACnB,KAAK,YAAE;QAEP,QAAQ;;AAMX\"}")
 /*
 {
   "origin": "test.tsx",

@@ -87,13 +87,13 @@ const App_component_ckEPmXZlub0 = ()=>{
         /*#__PURE__*/ _jsxSorted("div", null, null, _wrapProp(signal), 3, null),
         /*#__PURE__*/ _jsxSorted("div", null, null, _fnSignal((p0)=>12 + p0.value, [
             signal
-        ], "12+p0.value"), 3, null),
+        ], "12+p0.value"), 1, null),
         /*#__PURE__*/ _jsxSorted("div", null, null, _fnSignal((p0)=>p0.address.city.name, [
             store
-        ], "p0.address.city.name"), 3, null),
+        ], "p0.address.city.name"), 1, null),
         /*#__PURE__*/ _jsxSorted("div", null, null, _fnSignal((p0)=>p0.address.city.name ? 'true' : 'false', [
             store
-        ], 'p0.address.city.name?"true":"false"'), 3, null),
+        ], 'p0.address.city.name?"true":"false"'), 1, null),
         /*#__PURE__*/ _jsxSorted("div", null, null, dep, 3, null),
         /*#__PURE__*/ _jsxSorted("div", null, null, dep.thing, 3, null),
         /*#__PURE__*/ _jsxSorted("div", null, null, dep.thing + 'stuff', 3, null),

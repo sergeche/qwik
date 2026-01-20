@@ -89,19 +89,19 @@ const App_component_ckEPmXZlub0 = ()=>{
             _fnSignal((p0)=>12 + p0.value, [
                 signal
             ], "12+p0.value")
-        ], 3, null),
+        ], 1, null),
         /*#__PURE__*/ _jsxSorted("div", null, null, [
             "First ",
             _fnSignal((p0)=>p0.address.city.name, [
                 store
             ], "p0.address.city.name")
-        ], 3, null),
+        ], 1, null),
         /*#__PURE__*/ _jsxSorted("div", null, null, [
             "First ",
             _fnSignal((p0)=>p0.address.city.name ? 'true' : 'false', [
                 store
             ], 'p0.address.city.name?"true":"false"')
-        ], 3, null),
+        ], 1, null),
         /*#__PURE__*/ _jsxSorted("div", null, null, [
             "First ",
             dep

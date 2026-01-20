@@ -39,7 +39,7 @@ export const test_component_LUXeXe0DQrg = ()=>{
     return /*#__PURE__*/ _jsxSorted("div", null, null, _fnSignal((p0, p1)=>(p0 || p1).value, [
         count,
         count2
-    ], "(p0||p1).value"), 3, "u6_0");
+    ], "(p0||p1).value"), 1, "u6_0");
 };
 
 
